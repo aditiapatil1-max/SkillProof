@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+   <h1>🚀 SkillProof – Get Hired Based on Skills</h1>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #0f172a;
+            color: white;
+        }
+
+        .box {
+            margin-top: 30px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            background: #22c55e;
+            border: none;
+            cursor: pointer;
+        }
+
+        #progress {
+            width: 50%;
+            margin: auto;
+            background: gray;
+        }
+
+        #bar {
+            width: 0%;
+            height: 20px;
+            background: lime;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🚀 SkillProof AI</h1>
+    <p>Verify your skills. Build trust. Get hired.</p>
+
+    <div class="box">
+        <input type="text" id="name" placeholder="Enter your name">
+        <br>
+        <input type="file">
+        <br>
+        <button onclick="analyze()">Analyze Resume</button>
+    </div>
+
+    <div id="progress">
+        <div id="bar"></div>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        function analyze() {
+            let bar = document.getElementById("bar");
+            let width = 0;
+
+            let interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval);
+                    showResult();
+                } else {
+                    width++;
+                    bar.style.width = width + "%";
+                }
+            }, 20);
+        }
+
+        function showResult() {
+            let name = document.getElementById("name").value;
+            let score = Math.floor(Math.random() * 100);
+
+            let result = document.getElementById("result");
+
+            if(score > 70){
+                result.innerHTML = `
+                    <h2>🎉 ${name} is Verified!</h2>
+                    <p>Skill Score: ${score}</p>
+                    <p>🏆 SkillProof Certified</p>
+                    <button onclick="download()">Download Certificate</button>
+                `;
+            } else {
+                result.innerHTML = `
+                    <h2>❌ Not Verified</h2>
+                    <p>Score: ${score}</p>
+                    <button onclick="analyze()">Try Again</button>
+                `;
+            }
+        }
+
+        function download() {
+            alert("Certificate Downloaded (Demo)");
+        }
+    </script>
+
+</body>
+</html>
